@@ -1,0 +1,31 @@
+Notes for next agent
+
+Context
+- Project is set up to read WM-Bus water meter via RTL-SDR and wmbusmeters, and to read a weather station via rtl_433.
+- One RTL-SDR cannot be used by both services at once; use switch scripts or a second dongle.
+
+Key files
+- docker-compose.yml: wmbusmeters + rtl_433 services.
+- .env: contains WMBUS_ID and WMBUS_KEY.
+- docker/wmbusmeters-data/etc/wmbusmeters.conf
+- docker/wmbusmeters-data/etc/wmbusmeters.d/vodomer.conf.template (use envsubst to generate vodomer.conf).
+- docker/rtl_433-data/rtl_433.json output file.
+- DOCKER_RPI.md: full setup notes incl. blacklist, unbind/rebind, systemd.
+- systemd/sdr-autostart.service: autostart unit; path set to /home/michal/rtl-wmbus.
+
+Scripts
+- scripts/sdr_switch.sh wmbusmeters|rtl_433: stops other service, starts requested, writes .sdr_active.
+- scripts/sdr_autostart.sh: starts last active service or SDR_DEFAULT env.
+- scripts/start_wmbusmeters.sh and scripts/start_rtl_433.sh: legacy direct scripts.
+
+Host notes
+- Blacklist DVB drivers for SDR use: /etc/modprobe.d/rtl-sdr-blacklist.conf with dvb_usb_rtl28xxu, rtl2832, rtl2832_sdr.
+- On Ubuntu, rtl-wmbus built in /home/michal/rtl-wmbus/build/rtl_wmbus; installed to /usr/bin/rtl_wmbus.
+- wmbusmeters installed from source in /tmp/wmbusmeters and systemd service running on host (optional if using docker).
+
+Runtime
+- WMBus live logs (host): /var/log/wmbusmeters/wmbusmeters.log
+- Docker logs: docker compose logs -f wmbusmeters
+
+Pending/optional
+- If systemd autostart is desired on host or RPi, copy systemd/sdr-autostart.service to /etc/systemd/system and enable.

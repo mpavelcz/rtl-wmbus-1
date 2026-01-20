@@ -1,0 +1,15 @@
+[Unit]
+Description=RTL-SDR autostart (wmbusmeters or rtl_433)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/michal/rtl-wmbus
+ExecStart=/home/michal/rtl-wmbus/scripts/sdr_autostart.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

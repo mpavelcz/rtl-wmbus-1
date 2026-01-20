@@ -1,0 +1,2 @@
+#define VERSION "1.1.0"
+#define COMMIT "34684e655df70867ac86e799561ec6512c45be0a"
