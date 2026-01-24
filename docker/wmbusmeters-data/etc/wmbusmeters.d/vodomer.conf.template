@@ -1,4 +1,0 @@
-name=vodomer
-id=${WMBUS_ID}
-key=${WMBUS_KEY}
-driver=multical21
