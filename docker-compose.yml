@@ -1,6 +1,9 @@
 services:
   wmbusmeters:
-    image: wmbusmeters/wmbusmeters:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.wmbusmeters
+    image: wmbusmeters-rtlwmbus:latest
     container_name: wmbusmeters
     privileged: true
     restart: unless-stopped

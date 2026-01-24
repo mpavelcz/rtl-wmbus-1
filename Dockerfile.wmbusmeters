@@ -1,0 +1,18 @@
+# Custom wmbusmeters image with rtl_wmbus support
+FROM wmbusmeters/wmbusmeters:latest
+
+# Install build dependencies and compile rtl_wmbus
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git \
+        build-essential \
+        ca-certificates && \
+    git clone --depth 1 https://github.com/xaelsouth/rtl-wmbus.git /tmp/rtl-wmbus && \
+    cd /tmp/rtl-wmbus && \
+    make release && \
+    cp build/rtl_wmbus /usr/local/bin/ && \
+    chmod +x /usr/local/bin/rtl_wmbus && \
+    apt-get purge -y git build-essential && \
+    apt-get autoremove -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /tmp/rtl-wmbus
