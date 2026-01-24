@@ -22,4 +22,7 @@ WORKDIR /app
 
 COPY --from=builder /app/build/rtl_wmbus /usr/local/bin/rtl_wmbus
 
-ENTRYPOINT ["rtl_wmbus"]
+ENV FREQUENCY=868.95M
+ENV SAMPLE_RATE=1600000
+
+ENTRYPOINT ["sh", "-c", "rtl_sdr -f $FREQUENCY -s $SAMPLE_RATE - 2>/dev/null | rtl_wmbus"]
