@@ -15,6 +15,7 @@ services:
       - ./docker/wmbusmeters-data:/wmbusmeters_data
       - /etc/localtime:/etc/localtime:ro
       - /dev/bus/usb:/dev/bus/usb
+
   rtl_433:
     image: hertzg/rtl_433:latest
     container_name: rtl_433
@@ -25,3 +26,5 @@ services:
       - ./docker/rtl_433-data:/data
       - /etc/localtime:/etc/localtime:ro
       - /dev/bus/usb:/dev/bus/usb
+    profiles:
+      - rtl433
