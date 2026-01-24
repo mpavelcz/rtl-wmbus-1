@@ -3,7 +3,9 @@
     "allow": [
       "Bash(git -C /home/mpavel/rtl-wmbus diff --cached)",
       "Bash(git -C /home/mpavel/rtl-wmbus commit -m \"$\\(cat <<''EOF''\nKill rtl_433 before starting rtl_sdr in Docker\n\nEnsures rtl_433 is not blocking the USB device before rtl_sdr starts.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
-      "Bash(git -C /home/mpavel/rtl-wmbus ls-files)"
+      "Bash(git -C /home/mpavel/rtl-wmbus ls-files)",
+      "Bash(git -C /home/mpavel/rtl-wmbus add:*)",
+      "Bash(git -C /home/mpavel/rtl-wmbus commit -m \"$\\(cat <<''EOF''\nFix Dockerfile.wmbusmeters for Alpine Linux\n\nUse apk instead of apt-get since wmbusmeters image is Alpine-based.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
     ]
   }
 }
